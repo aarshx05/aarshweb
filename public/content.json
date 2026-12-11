@@ -51,7 +51,7 @@
   "hero": {
     "name": "Aarsh Chaurasia",
     "tagline": "curious by default.",
-    "image": "/Aarsh_Pro_New.jpeg",
+    "image": "/aarsh-chaurasia.jpg",
     "eyebrow": "Security Engineer · AI Security Researcher · Founder",
     "subtitle": "I build things and think about what could go wrong. AI interests me both for the problems it helps solve and the new ones it creates.\n\nMy work spans security engineering at Microsoft, product security at we45 and building Okynus Tech from scratch.\n\nI’m a generalist by approach. I like trying unfamiliar things, asking questions and working through problems without an obvious answer.",
     "stats": [
@@ -86,7 +86,7 @@
     ]
   },
   "about": {
-    "image": "/Aarsh_Pro_New.jpeg",
+    "image": "/aarsh-chaurasia.jpg",
     "tags": [
       "Security Engineer",
       "AI Security",
@@ -399,17 +399,17 @@
     },
     {
       "title": "Towards Behavioural Secure Authentication Using Keystroke Dynamics",
-      "date": "2025",
+      "date": "",
       "subtitle": "Biometric authentication with ensemble machine learning classifiers",
-      "publishedIn": "Upcoming",
+      "publishedIn": "In progress",
       "desc": "Presents a keystroke dynamics-based authentication framework using ensemble classifiers (SVM, KNN, Random Forest), emphasizing accuracy improvements and dynamic thresholding to reduce false rejections.",
       "link": "#"
     },
     {
       "title": "Complex Resource Allocation and Energy Consumption in 5G and Modern Wireless Networks",
-      "date": "2025",
+      "date": "",
       "subtitle": "Analyzing energy efficiency challenges in advanced wireless technologies",
-      "publishedIn": "Upcoming",
+      "publishedIn": "In progress",
       "desc": "Investigates the complexities of resource allocation in 5G and beyond networks, highlighting causes of higher energy consumption and proposing potential optimization strategies.",
       "link": "#"
     }
@@ -753,7 +753,8 @@
         "org": "IIT Kanpur",
         "date": "2025",
         "color": "warning",
-        "desc": "Secured 3rd place nationally among 4000+ teams with PhishSOC, an AI driven phishing detection platform for SOC environments."
+        "desc": "Secured 3rd place nationally among 4000+ teams as Team India_x8200 with PhishSOC, an AI driven phishing detection platform for SOC environments.",
+        "link": "https://iitk.ac.in/grand-finale-of-global-cyber-security-hackathon-2025"
       },
       {
         "title": "AIR 3, NFAT 2022",

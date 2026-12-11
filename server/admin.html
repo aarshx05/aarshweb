@@ -229,7 +229,7 @@
           <div class="form-group"><label>Eyebrow Text</label><input id="h-eyebrow" /></div>
         </div>
         <div class="form-group"><label>Subtitle</label><textarea id="h-subtitle" rows="3"></textarea></div>
-        <div class="form-group"><label>Avatar Image URL</label><input id="h-image" placeholder="/aarsh.jpg" /></div>
+        <div class="form-group"><label>Avatar Image URL</label><input id="h-image" placeholder="/aarsh-chaurasia.jpg" /></div>
         <hr />
         <div class="panel-hdr"><h2 style="font-size:1rem">Stats (3 items)</h2></div>
         <div id="h-stats-wrap"></div>
@@ -319,7 +319,7 @@
         <div class="form-group"><label>Site Title (Page Title)</label><input id="seo-title" /></div>
         <div class="form-group"><label>Meta Description</label><textarea id="seo-description" rows="3"></textarea></div>
         <div class="form-group"><label>Keywords (comma-separated)</label><input id="seo-keywords" /></div>
-        <div class="form-group"><label>OG/Twitter Preview Image URL</label><input id="seo-ogImage" placeholder="/aarsh.jpg" /></div>
+        <div class="form-group"><label>OG/Twitter Preview Image URL</label><input id="seo-ogImage" placeholder="/aarsh-chaurasia.jpg" /></div>
         <div class="save-bar"><button class="btn btn-primary" onclick="saveSection('seo')">Save SEO Settings</button></div>
       </div>
 
@@ -704,7 +704,7 @@ function buildResCard(r, i) {
 }
 function addResearch() {
   content.research = content.research || []
-  content.research.push({ title:'New Paper', subtitle:'', date:'2025', publishedIn:'Upcoming', desc:'', link:'#' })
+  content.research.push({ title:'New Paper', subtitle:'', date:'', publishedIn:'In progress', desc:'', link:'#' })
   renderResearch()
 }
 

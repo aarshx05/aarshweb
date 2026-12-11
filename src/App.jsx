@@ -5,6 +5,7 @@ import Hero from './sections/Hero'
 import About from './sections/About'
 import Experience from './sections/Experience'
 import Projects from './sections/Projects'
+import Disclosures from './sections/Disclosures'
 import Research from './sections/Research'
 import Skills from './sections/Skills'
 import Achievements from './sections/Achievements'
@@ -73,6 +74,7 @@ export default function App() {
         <About data={about} heroImage={hero.image} name={hero.name} />
         <Experience data={content.experience} />
         <Projects data={content.projects} />
+        <Disclosures data={content.disclosures} />
         <Research data={content.research} />
         <Skills data={content.skills} />
         <Achievements data={content.achievements} />

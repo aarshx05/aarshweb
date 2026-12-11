@@ -142,6 +142,7 @@ export function buildProfile(content = {}, { updated = '' } = {}) {
     },
     education: arr(p.education),
     bio: arr(about.bio).map(stripTags),
+    interests: about.interests || '',
     focusAreas: arr(content.contact?.focusAreas),
     jobs,
     current: jobs.find((j) => j.current) || jobs[0],
@@ -167,7 +168,26 @@ export function buildProfile(content = {}, { updated = '' } = {}) {
       org: a.org,
       date: a.date,
       desc: stripTags(a.desc),
+      url: realLink(a.link),
     })),
+    // Reported vulnerabilities. Only entries with a public record to link to are published.
+    disclosures: {
+      summary: content.disclosures?.summary || '',
+      intro: content.disclosures?.intro || '',
+      items: arr(content.disclosures?.items)
+        .filter((v) => v.id && realLink(v.link))
+        .map((v) => ({
+          id: v.id,
+          type: v.type || 'Advisory',
+          target: v.target || '',
+          title: v.title || '',
+          severity: v.severity || '',
+          cvss: v.cvss || '',
+          date: v.date || '',
+          iso: isoDate(v.date),
+          url: v.link,
+        })),
+    },
     certs: certsAll.filter((c) => !c.inProgress),
     certsInProgress: certsAll.filter((c) => c.inProgress),
     skills: arr(content.skills).map((g) => ({ label: g.label, items: arr(g.skills) })),

@@ -13,15 +13,23 @@ export default function Achievements({ data }) {
       </h2>
 
       <ul className="awards">
-        {awards.map((a) => (
-          <li key={a.title} className="card award reveal">
-            <span className="mono award-k">
-              {a.date} · {a.org}
-            </span>
-            <h3 className="award-t">{a.title}</h3>
-            <p>{a.desc}</p>
-          </li>
-        ))}
+        {awards.map((a) => {
+          // An award with a public record (results page, press release) links to it.
+          const Tag = a.link ? 'a' : 'div'
+          const props = a.link ? { href: a.link, target: '_blank', rel: 'noopener noreferrer' } : {}
+          return (
+            <li key={a.title} className="reveal">
+              <Tag className={`card award${a.link ? ' is-link' : ''}`} {...props}>
+                <span className="mono award-k">
+                  {a.date} · {a.org}
+                </span>
+                <h3 className="award-t">{a.title}</h3>
+                <p>{a.desc}</p>
+                {a.link && <ArrowUpRight className="award-go" width={18} height={18} />}
+              </Tag>
+            </li>
+          )
+        })}
       </ul>
 
       {certs.length > 0 && (

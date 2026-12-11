@@ -20,7 +20,7 @@ export default function Research({ data }) {
             <li key={r.title} className="reveal">
               <Tag className={`paper card${live ? ' is-link' : ''}`} {...props}>
                 <span className="mono paper-k">
-                  {r.date} · {r.publishedIn}
+                  {[r.date, r.publishedIn].filter(Boolean).join(' · ')}
                 </span>
                 <span className="paper-title">{r.title}</span>
                 <span className="paper-sub">{r.subtitle}</span>

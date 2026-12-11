@@ -701,6 +701,17 @@ h3 {
   color: var(--ink);
   font-weight: 600;
 }
+.bento-bio .bio-aside {
+  display: grid;
+  gap: 6px;
+  padding: 20px 0 12px;
+  border-top: 1px solid var(--line);
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+.bio-aside .mono {
+  color: var(--ink-3);
+}
 .portrait {
   grid-column: span 5;
   grid-row: span 2;
@@ -1014,6 +1025,76 @@ h3 {
   color: var(--accent-ink);
 }
 
+/* ── Disclosures (ledger of public records) ───────────────── */
+.vulns-lede {
+  max-width: 62ch;
+  margin-top: clamp(24px, 3vw, 36px);
+  font-size: clamp(16px, 1.25vw, 17.5px);
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+.vulns-lede strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.vulns {
+  margin-top: clamp(32px, 4vw, 56px);
+  border-bottom: 1px solid var(--line);
+}
+.vulns > li {
+  border-top: 1px solid var(--line);
+}
+.vuln {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) auto 22px;
+  gap: clamp(14px, 2.4vw, 36px);
+  align-items: center;
+  padding: 18px 0;
+}
+.vuln-id {
+  display: grid;
+  gap: 2px;
+  color: var(--accent-ink);
+}
+.vuln-target,
+.vuln-date {
+  color: var(--ink-3);
+}
+.vuln-title {
+  font-size: clamp(15.5px, 1.25vw, 17.5px);
+  line-height: 1.4;
+  letter-spacing: -0.012em;
+  transition: color var(--base) var(--ease);
+}
+.vuln:hover .vuln-title {
+  color: var(--accent-ink);
+}
+.vuln-meta {
+  display: grid;
+  gap: 4px;
+  justify-items: end;
+  white-space: nowrap;
+}
+.sev {
+  padding: 1px 10px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  font-size: 11.5px;
+  color: var(--ink-2);
+}
+.sev.is-high {
+  border-color: rgba(var(--accent-rgb), 0.55);
+  color: var(--accent-ink);
+}
+.vuln-go {
+  color: var(--ink-3);
+  transition: transform var(--base) var(--ease), color var(--base) var(--ease);
+}
+.vuln:hover .vuln-go {
+  transform: translate(3px, -3px);
+  color: var(--accent-ink);
+}
+
 /* ── Research (cards) ─────────────────────────────────────── */
 .papers {
   display: grid;
@@ -1093,11 +1174,30 @@ h3 {
   gap: 14px;
   margin-top: clamp(40px, 5vw, 72px);
 }
+.awards > li {
+  display: flex;
+}
 .award {
+  position: relative;
   display: grid;
   gap: 14px;
   align-content: start;
+  width: 100%;
   padding: 28px 28px 32px;
+}
+.award.is-link .award-k {
+  padding-right: 28px;
+}
+.award-go {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  color: var(--ink-3);
+  transition: transform var(--base) var(--ease), color var(--base) var(--ease);
+}
+.award.is-link:hover .award-go {
+  transform: translate(3px, -3px);
+  color: var(--accent-ink);
 }
 .award:hover {
   border-color: var(--accent);
@@ -1504,6 +1604,27 @@ a.cert:hover {
   .post-go {
     grid-area: go;
     margin-top: 0;
+  }
+
+  .vuln {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'id meta'
+      'title title';
+    gap: 10px 16px;
+    align-items: start;
+  }
+  .vuln-id {
+    grid-area: id;
+  }
+  .vuln-meta {
+    grid-area: meta;
+  }
+  .vuln-title {
+    grid-area: title;
+  }
+  .vuln-go {
+    display: none;
   }
 
   .contact-grid {

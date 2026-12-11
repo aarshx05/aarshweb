@@ -42,6 +42,24 @@ const period = (j) => {
   const [from = '', to = ''] = String(j.period).split(/\s*[–—]\s*/)
   return `${time(j.start, from)}${to ? ` – ${time(j.end, to)}` : ''}`
 }
+/** "High 7.5, Nov 24, 2026" for a reported vulnerability; `html` wraps the date in <time>. */
+const vulnMeta = (v, html = false) => {
+  const sev = [v.severity, v.cvss].filter(Boolean).join(' ')
+  return [html ? esc(sev) : sev, v.date && (html ? time(v.iso, v.date) : v.date)].filter(Boolean).join(', ')
+}
+/** Markdown lines for the disclosures list, shared by llms.txt and llms-full.txt. */
+const mdDisclosures = (profile) => {
+  const d = profile.disclosures
+  if (!d.items.length) return []
+  return [
+    '## Vulnerability disclosures',
+    '',
+    [d.summary && `${d.summary}.`, d.intro].filter(Boolean).join(' '),
+    '',
+    ...d.items.map((v) => `- [${v.id}](${v.url}) — ${v.target}: ${v.title}${vulnMeta(v) ? ` (${vulnMeta(v)})` : ''}`),
+    '',
+  ]
+}
 const list = (items, cls = '') => (items.length ? `<ul${cls ? ` class="${cls}"` : ''}>${items.map((i) => `<li>${i}</li>`).join('')}</ul>` : '')
 const squeeze = (html) => html.replace(/\n\s*\n/g, '\n')
 
@@ -95,6 +113,7 @@ function renderHomeBody(profile) {
 <section id="about">
   <h2>About</h2>
   ${profile.bio.map((p) => `<p>${esc(p)}</p>`).join('')}
+  ${profile.interests ? `<p>Outside security: ${esc(profile.interests)}</p>` : ''}
 </section>
 <section id="experience">
   <h2>Experience</h2>
@@ -116,6 +135,11 @@ function renderHomeBody(profile) {
     ${p.repo ? `<p>${a(p.repo, 'Source code')}</p>` : ''}
   </article>`).join('')}
 </section>
+${profile.disclosures.items.length ? `<section id="disclosures">
+  <h2>Vulnerability disclosures</h2>
+  <p>${esc([profile.disclosures.summary && `${profile.disclosures.summary}.`, profile.disclosures.intro].filter(Boolean).join(' '))}</p>
+  ${list(profile.disclosures.items.map((v) => `${a(v.url, v.id)} — ${esc(v.target)}: ${esc(v.title)}${vulnMeta(v) ? ` (${vulnMeta(v, true)})` : ''}`))}
+</section>` : ''}
 <section id="research">
   <h2>Research</h2>
   ${profile.research.map((r) => `<article>
@@ -130,7 +154,7 @@ function renderHomeBody(profile) {
 </section>
 <section id="recognition">
   <h2>Achievements</h2>
-  ${list(profile.awards.map((x) => `<strong>${esc(x.title)}</strong> — ${esc([x.org, x.date].filter(Boolean).join(', '))}. ${esc(x.desc)}`))}
+  ${list(profile.awards.map((x) => `<strong>${esc(x.title)}</strong> — ${esc([x.org, x.date].filter(Boolean).join(', '))}. ${esc(x.desc)}${x.url ? ` ${a(x.url, 'Public record')}` : ''}`))}
   ${profile.certs.length ? `<h3>Certifications</h3>${list(profile.certs.map((x) => `${esc(x.name)} — ${esc([x.issuer, x.date].filter(Boolean).join(', '))}`))}` : ''}
   ${profile.certsInProgress.length ? `<p>In progress: ${profile.certsInProgress.map((x) => `${esc(x.name)} (${esc(x.issuer)})`).join(', ')}</p>` : ''}
 </section>
@@ -174,7 +198,7 @@ function renderLlms(profile) {
     '',
     '## Full profile',
     '',
-    `- [Complete profile (Markdown)](${SITE}/llms-full.txt): every role with its contributions, plus projects, research, awards, certifications and skills`,
+    `- [Complete profile (Markdown)](${SITE}/llms-full.txt): every role with its contributions, plus projects, vulnerability disclosures, research, awards, certifications and skills`,
     `- [Website](${SITE}/)`,
     '',
     '## Experience',
@@ -185,10 +209,12 @@ function renderLlms(profile) {
     '',
     ...profile.projects.map((p) => `- **${p.name}**: ${p.desc}${p.url || p.repo ? ` (${p.url || p.repo})` : ''}`),
     '',
+    ...mdDisclosures(profile),
     '## Recognition',
     '',
-    ...profile.awards.map((x) => `- **${x.title}** (${[x.org, x.date].filter(Boolean).join(', ')})`)
+    ...profile.awards.map((x) => `- **${x.title}** (${[x.org, x.date].filter(Boolean).join(', ')})${x.url ? `: ${x.url}` : ''}`)
   )
+  if (profile.interests) md.push('', '## Outside security', '', profile.interests)
   if (profile.writing.length) md.push('', '## Writing', '', ...profile.writing.map((b) => `- [${b.title}](${b.url || SITE})${b.date ? ` (${b.date})` : ''}`))
   md.push('', '## Contact and profiles', '')
   if (profile.email) md.push(`- Email: ${profile.email}`)
@@ -201,6 +227,7 @@ function renderLlmsFull(profile) {
   if (openSentence(profile)) md.push(openSentence(profile), '')
   md.push(...mdFacts(profile), '')
   if (profile.bio.length) md.push('## About', '', ...profile.bio.flatMap((p) => [p, '']))
+  if (profile.interests) md.push(`Outside security: ${profile.interests}`, '')
   if (profile.focusAreas.length) md.push('## Current focus', '', ...profile.focusAreas.map((f) => `- ${f}`), '')
   md.push('## Experience', '')
   for (const j of profile.jobs) {
@@ -221,7 +248,8 @@ function renderLlmsFull(profile) {
     for (const r of profile.research) md.push(`- **${r.title}** (${[r.venue, r.date].filter(Boolean).join(', ')}): ${r.desc}${r.url ? ` ${r.url}` : ''}`)
     md.push('')
   }
-  md.push('## Awards', '', ...profile.awards.map((x) => `- **${x.title}** (${[x.org, x.date].filter(Boolean).join(', ')}): ${x.desc}`), '')
+  md.push(...mdDisclosures(profile))
+  md.push('## Awards', '', ...profile.awards.map((x) => `- **${x.title}** (${[x.org, x.date].filter(Boolean).join(', ')}): ${x.desc}${x.url ? ` ${x.url}` : ''}`), '')
   if (profile.certs.length || profile.certsInProgress.length) {
     md.push('## Certifications', '', ...profile.certs.map((x) => `- ${x.name} — ${[x.issuer, x.date].filter(Boolean).join(', ')}`))
     md.push(...profile.certsInProgress.map((x) => `- ${x.name} — ${x.issuer} (in progress, not yet held)`), '')

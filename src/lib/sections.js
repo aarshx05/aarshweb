@@ -4,11 +4,12 @@ export const SECTIONS = [
   { id: 'about', n: '01', label: 'About', nav: true },
   { id: 'experience', n: '02', label: 'Experience', nav: true },
   { id: 'work', n: '03', label: 'Work', nav: true },
-  { id: 'research', n: '04', label: 'Research', nav: true },
-  { id: 'skills', n: '05', label: 'Skills', nav: false },
-  { id: 'recognition', n: '06', label: 'Achievements', nav: false },
-  { id: 'writing', n: '07', label: 'Writing', nav: true },
-  { id: 'contact', n: '08', label: 'Contact', nav: true },
+  { id: 'disclosures', n: '04', label: 'Disclosures', nav: false },
+  { id: 'research', n: '05', label: 'Research', nav: true },
+  { id: 'skills', n: '06', label: 'Skills', nav: false },
+  { id: 'recognition', n: '07', label: 'Achievements', nav: false },
+  { id: 'writing', n: '08', label: 'Writing', nav: true },
+  { id: 'contact', n: '09', label: 'Contact', nav: true },
 ]
 
 export const sectionOf = (id) => SECTIONS.find((s) => s.id === id)

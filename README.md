@@ -82,6 +82,9 @@ Edit `public/content.json` and push. The parts that decide how you are found:
 | `profile.location` | City / region / country. Recruiters filter on this first. |
 | `profile.openTo` | Off by default. `status: "open"` publishes that you are looking ("Looking for …", plus `types`, `from`, `workModes`, `relocation`) across the page, `llms.txt` and structured data. `""` says nothing about availability. |
 | `profile.education` | Degree, institution, years, grade. |
+| `about.interests` | The one-line "Outside security" note under the bio. |
+| `disclosures.items[]` | Reported vulnerabilities (advisories, CVEs). Each needs an `id` and a `link` to its public record; entries without a link are not published. |
+| `achievements.achievements[].link` | Optional public record for an award (results page, press release). The card becomes a link. |
 | `achievements.certifications[].date` | A date of "Preparing" / "In progress" keeps that certificate out of the structured data and marks it "in progress" everywhere else. |
 
 Empty fields are never shown, so nothing unconfirmed gets published.

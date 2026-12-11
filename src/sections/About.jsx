@@ -15,6 +15,12 @@ export default function About({ data, heroImage, name }) {
           {data.bio?.map((p, i) => (
             <p key={i} dangerouslySetInnerHTML={{ __html: safeInline(p) }} />
           ))}
+          {data.interests && (
+            <p className="bio-aside">
+              <span className="mono">Outside security</span>
+              {data.interests}
+            </p>
+          )}
         </div>
 
         {image && (

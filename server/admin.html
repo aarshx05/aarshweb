@@ -940,7 +940,8 @@ function buildAwardCard(a, i) {
         </select>
       </div>
     </div>
-    <div class="form-group"><label>Description</label><textarea data-f="desc" rows="2">${esc(a.desc||'')}</textarea></div>`
+    <div class="form-group"><label>Description</label><textarea data-f="desc" rows="2">${esc(a.desc||'')}</textarea></div>
+    <div class="form-group"><label>Public record URL (results page, press release)</label><input data-f="link" value="${esc(a.link||'')}"/></div>`
   return div
 }
 function addAward() {
@@ -994,7 +995,9 @@ function removeCert(i) {
 function collectAchievements() {
   const achievements = [...document.querySelectorAll('#awards-list .award-item')].map(card => {
     const f = k => card.querySelector(`[data-f=${k}]`)?.value || ''
-    return { title: f('title'), org: f('org'), date: f('date'), color: f('color'), desc: f('desc') }
+    const award = { title: f('title'), org: f('org'), date: f('date'), color: f('color'), desc: f('desc') }
+    if (f('link')) award.link = f('link')
+    return award
   })
   const certifications = [...document.querySelectorAll('#certs-list .cert-item')].map(card => {
     const f = k => card.querySelector(`[data-f=${k}]`)?.value || ''

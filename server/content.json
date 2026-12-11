@@ -1,8 +1,8 @@
 {
   "seo": {
     "title": "Aarsh Chaurasia | AI Security Engineer & Researcher",
-    "description": "Aarsh Chaurasia is an AI Security Engineer and researcher: agentic AI and MCP security, AI red teaming, product security and DevSecOps. Vaatun, previously Microsoft and we45. Founder of Okynus Tech.",
-    "keywords": "Aarsh Chaurasia, AI Security Engineer, Product Security Engineer, Application Security Engineer, Security Researcher, Agentic AI Security, MCP Security, AI Red Teaming, LLM Security, Cybersecurity Researcher, DevSecOps, Application Security, Microsoft, Vaatun, we45, Okynus Tech, Portfolio",
+    "description": "Aarsh Chaurasia is an AI Security Engineer and researcher: agentic AI and MCP security, AI red teaming, product security and vulnerability research. Harness, previously Vaatun, Microsoft and we45. Founder of Okynus Tech.",
+    "keywords": "Aarsh Chaurasia, AI Security Engineer, Product Security Engineer, Application Security Engineer, Security Researcher, Agentic AI Security, MCP Security, AI Red Teaming, LLM Security, Cybersecurity Researcher, DevSecOps, Application Security, Vulnerability Research, CVE, Security Advisories, Harness, Microsoft, Vaatun, we45, Okynus Tech, Portfolio",
     "ogImage": "/og.png",
     "ogImageAlt": "Aarsh Chaurasia — AI Security Engineer. Agentic AI security, MCP security, AI red teaming.",
     "verification": {
@@ -18,7 +18,7 @@
       "Application Security Engineer",
       "Security Researcher"
     ],
-    "summary": "Aarsh Chaurasia is an AI security engineer and researcher working on agentic AI security, MCP security and AI red teaming, with a foundation in product security, application security and DevSecOps. He is a Founding Security Engineer Intern at Vaatun. Previously he built an AI-driven security testing platform for internal MCP servers at Microsoft (Azure DevSec), worked on product security at we45, and founded Okynus Tech, a security company incubated at C3iHub, IIT Kanpur. He is completing an integrated B.Tech–M.Tech in Computer Science (Cyber Security) at National Forensic Sciences University (2022–2027, CGPA 9.30/10).",
+    "summary": "Aarsh Chaurasia is an AI security engineer and researcher working on agentic AI security, MCP security and AI red teaming, with a foundation in product security, application security and DevSecOps. He is a Security Research Intern at Harness. Previously he was a Founding Security Engineer Intern at Vaatun, built an AI-driven security testing platform for internal MCP servers at Microsoft (Azure DevSec), worked on product security at we45, and founded Okynus Tech, a security company incubated at C3iHub, IIT Kanpur. He has 9 published security advisories and 1 CVE for vulnerabilities he reported in open source software, and won a gold medal and a team silver medal at the NSUCrypto International Olympiad in Cryptography 2026. He is completing an integrated B.Tech–M.Tech in Computer Science (Cyber Security) at National Forensic Sciences University (2022–2027, CGPA 9.30/10).",
     "location": {
       "city": "",
       "region": "",
@@ -67,8 +67,8 @@
     "cardBadges": [
       {
         "dot": "#22c55e",
-        "title": "Vaatun · Founding Security Engineer Intern",
-        "sub": "Aug 2026 – Present",
+        "title": "Harness · Security Research Intern",
+        "sub": "Dec 2026 – Present",
         "tag": "Now"
       },
       {
@@ -100,8 +100,10 @@
     "heading": "Practitioner. Researcher. Founder.",
     "bio": [
       "I work where AI meets real attack surface: finding how intelligent systems fail, and building what keeps them safe.",
-      "Today that’s at <strong>Vaatun</strong>. Before it came <strong>Microsoft</strong> and <strong>we45</strong>, and <strong>Okynus Tech</strong>, a security company I founded out of IIT Kanpur’s C3iHub and took to a <strong>~$500K valuation</strong>."
+      "Today that’s at <strong>Harness</strong>. Before it came <strong>Vaatun</strong>, <strong>Microsoft</strong> and <strong>we45</strong>, and <strong>Okynus Tech</strong>, a security company I founded out of IIT Kanpur’s C3iHub and took to a <strong>~$500K valuation</strong>.",
+      "Outside the day job I hunt bug bounties and report vulnerabilities in open source software, with <strong>9 published security advisories and 1 CVE</strong> so far. I also compete in CTFs and olympiads."
     ],
+    "interests": "A bit of everything: the outdoors, games, and picking up whatever new skill catches my attention.",
     "highlights": [
       {
         "label": "University",
@@ -113,23 +115,38 @@
       },
       {
         "label": "Currently",
-        "value": "Founding Security Engineer Intern · Vaatun"
+        "value": "Security Research Intern · Harness"
       },
       {
         "label": "Previously",
-        "value": "Microsoft · we45 · Okynus Tech (Founder)"
+        "value": "Vaatun · Microsoft · we45 · Okynus Tech (Founder)"
       }
     ],
     "quote": "That sounds interesting, let’s try it."
   },
   "experience": [
     {
+      "company": "Harness",
+      "role": "Security Research Intern",
+      "period": "Dec 2026 – Present",
+      "icon": "H",
+      "image": "/logos/harness.png",
+      "description": "Security research at Harness.",
+      "tags": [
+        "Security Research"
+      ],
+      "highlight": true,
+      "id": "harness",
+      "logoPlate": false,
+      "url": "https://www.harness.io/"
+    },
+    {
       "company": "Vaatun",
       "role": "Founding Security Engineer Intern",
-      "period": "Aug 2026 – Present",
+      "period": "Aug 2026 – Nov 2026",
       "icon": "V",
       "image": "/logos/vaatun.png",
-      "description": "Building sovereign AI infrastructure and agentic security tooling for production AI workloads.\n\nKey contributions\n\n• Architected sovereign AI inference across multi cloud infrastructure, migrating workloads from third party model APIs to controlled infrastructure to strengthen data security and privacy\n\n• Built agentic AI security scanners and automated security pipelines, strengthening security controls across production AI workflows and reducing security and operational risk\n\n• Optimized cloud infrastructure and agentic AI workflows, improving uptime while reducing costs by ~30%",
+      "description": "Built sovereign AI infrastructure and agentic security tooling for production AI workloads.\n\nKey contributions\n\n• Architected sovereign AI inference across multi cloud infrastructure, migrating workloads from third party model APIs to controlled infrastructure to strengthen data security and privacy\n\n• Built agentic AI security scanners and automated security pipelines, strengthening security controls across production AI workflows and reducing security and operational risk\n\n• Optimized cloud infrastructure and agentic AI workflows, improving uptime while reducing costs by ~30%",
       "tags": [
         "Sovereign AI",
         "Agentic AI Security",
@@ -397,6 +414,112 @@
       "link": "#"
     }
   ],
+  "disclosures": {
+    "summary": "9 published security advisories and 1 CVE",
+    "intro": "Vulnerabilities I found and reported in open source software. Each one links to its public record, where I am credited.",
+    "items": [
+      {
+        "id": "CVE-2026-142781",
+        "type": "CVE",
+        "target": "GPAC",
+        "severity": "Medium",
+        "cvss": "4.8",
+        "date": "Dec 3, 2026",
+        "title": "Out-of-bounds read in vobsub_get_subpic_duration command loop",
+        "link": "https://www.cve.org/CVERecord?id=CVE-2026-142781"
+      },
+      {
+        "id": "GHSA-4rcq-4hvq-q6rf",
+        "type": "Advisory",
+        "target": "Samsung/walrus",
+        "severity": "High",
+        "cvss": "7.5",
+        "date": "Nov 24, 2026",
+        "title": "Heap buffer overflow via union type confusion in WASMParser.cpp",
+        "link": "https://github.com/Samsung/walrus/security/advisories/GHSA-4rcq-4hvq-q6rf"
+      },
+      {
+        "id": "GHSA-73mr-j98f-mv8q",
+        "type": "Advisory",
+        "target": "Samsung/walrus",
+        "severity": "High",
+        "cvss": "7.7",
+        "date": "Nov 24, 2026",
+        "title": "Heap out-of-bounds write in WASI02 fileSystemDescriptorStatAt02 due to a missing bounds check",
+        "link": "https://github.com/Samsung/walrus/security/advisories/GHSA-73mr-j98f-mv8q"
+      },
+      {
+        "id": "GHSA-68r3-rrj8-9p6m",
+        "type": "Advisory",
+        "target": "Samsung/walrus",
+        "severity": "High",
+        "cvss": "7.9",
+        "date": "Nov 24, 2026",
+        "title": "Stack buffer overflow and heap out-of-bounds read in WASI02 outgoing-datagram-stream.send",
+        "link": "https://github.com/Samsung/walrus/security/advisories/GHSA-68r3-rrj8-9p6m"
+      },
+      {
+        "id": "GHSA-qvxx-ccv3-c942",
+        "type": "Advisory",
+        "target": "Samsung/walrus",
+        "severity": "High",
+        "cvss": "7.3",
+        "date": "Nov 24, 2026",
+        "title": "Type confusion via missing break in WASI02 error handling",
+        "link": "https://github.com/Samsung/walrus/security/advisories/GHSA-qvxx-ccv3-c942"
+      },
+      {
+        "id": "GHSA-xvmm-c9wp-9vp3",
+        "type": "Advisory",
+        "target": "Samsung/walrus",
+        "severity": "Moderate",
+        "cvss": "6.2",
+        "date": "Nov 24, 2026",
+        "title": "Heap out-of-bounds read in ComponentInstance::compareTypes due to missing size checks",
+        "link": "https://github.com/Samsung/walrus/security/advisories/GHSA-xvmm-c9wp-9vp3"
+      },
+      {
+        "id": "GHSA-5q47-p7fv-8j9m",
+        "type": "Advisory",
+        "target": "Samsung/escargot",
+        "severity": "High",
+        "cvss": "7.5",
+        "date": "Nov 26, 2026",
+        "title": "Null pointer dereference in FinalizationRegistry finalizer when the cleanup callback calls unregister()",
+        "link": "https://github.com/Samsung/escargot/security/advisories/GHSA-5q47-p7fv-8j9m"
+      },
+      {
+        "id": "GHSA-qmw7-9hj3-h2gj",
+        "type": "Advisory",
+        "target": "Samsung/escargot",
+        "severity": "High",
+        "cvss": "7.5",
+        "date": "Nov 26, 2026",
+        "title": "Stack overflow via unbounded recursion in BinaryExpression AST traversal",
+        "link": "https://github.com/Samsung/escargot/security/advisories/GHSA-qmw7-9hj3-h2gj"
+      },
+      {
+        "id": "GHSA-8g2c-fvqm-wxmv",
+        "type": "Advisory",
+        "target": "Samsung/escargot",
+        "severity": "Moderate",
+        "cvss": "6.5",
+        "date": "Nov 26, 2026",
+        "title": "Out-of-bounds read in ArrayBuffer.prototype.slice via stale byteLength after the species constructor resizes the buffer",
+        "link": "https://github.com/Samsung/escargot/security/advisories/GHSA-8g2c-fvqm-wxmv"
+      },
+      {
+        "id": "GHSA-wf7m-pc6f-734f",
+        "type": "Advisory",
+        "target": "rizin",
+        "severity": "Low",
+        "cvss": "3.3",
+        "date": "Dec 7, 2026",
+        "title": "Out-of-bounds read in the wasm SIMD decoder",
+        "link": "https://github.com/rizinorg/rizin/security/advisories/GHSA-wf7m-pc6f-734f"
+      }
+    ]
+  },
   "skills": [
     {
       "label": "Offensive Security",
@@ -406,6 +529,7 @@
         "Web and API Security",
         "Vulnerability Assessment and Penetration Testing (VAPT)",
         "Threat Modeling",
+        "Bug Bounty Hunting",
         "Bug Bounty Triage",
         "Secure Coding",
         "OWASP Top 10",
@@ -557,7 +681,7 @@
   "ticker": [
     {
       "type": "Now",
-      "text": "Founding Security Engineer Intern · Vaatun",
+      "text": "Security Research Intern · Harness",
       "color": "green"
     },
     {
@@ -571,8 +695,18 @@
       "color": "primary"
     },
     {
+      "type": "Disclosures",
+      "text": "9 published security advisories · 1 CVE",
+      "color": "accent"
+    },
+    {
+      "type": "Olympiad",
+      "text": "Gold medal · NSUCrypto 2026",
+      "color": "warning"
+    },
+    {
       "type": "Award",
-      "text": "3rd Place · Hack IIT Kanpur 2024 · 4000+ teams",
+      "text": "3rd Place · Hack IIT Kanpur 2025 · 4000+ teams",
       "color": "warning"
     },
     {
@@ -599,9 +733,25 @@
   "achievements": {
     "achievements": [
       {
-        "title": "3rd Place, Hack IIT Kanpur 2024",
+        "title": "Gold Medal, NSUCrypto 2026",
+        "org": "Olympiad in Cryptography",
+        "date": "2026",
+        "color": "warning",
+        "desc": "First place in the first round, university students category, of the NSUCrypto International Students’ Olympiad in Cryptography.",
+        "link": "https://nsucrypto.nsu.ru/archive/2026/total_results/"
+      },
+      {
+        "title": "Team Silver Medal, NSUCrypto 2026",
+        "org": "Olympiad in Cryptography",
+        "date": "2026",
+        "color": "primary",
+        "desc": "Second place in the second (team) round, university students category, as part of a three person team from NFSU.",
+        "link": "https://nsucrypto.nsu.ru/archive/2026/total_results/"
+      },
+      {
+        "title": "3rd Place, Hack IIT Kanpur 2025",
         "org": "IIT Kanpur",
-        "date": "2024",
+        "date": "2025",
         "color": "warning",
         "desc": "Secured 3rd place nationally among 4000+ teams with PhishSOC, an AI driven phishing detection platform for SOC environments."
       },
@@ -620,11 +770,12 @@
         "desc": "Ranked in the top 1% of TryHackMe users worldwide across offensive security and CTF challenges."
       },
       {
-        "title": "Best Innovation Prize",
+        "title": "Special Jury Innovation Award",
         "org": "Hack IIT Kanpur",
-        "date": "2024",
+        "date": "2025",
         "color": "accent",
-        "desc": "Awarded in the Startup Track for Okynus Tech's AI first data protection and vulnerability management solutions."
+        "desc": "Awarded in the Startup Track for Okynus Tech's AI first data protection and vulnerability management solutions.",
+        "link": "https://iitk.ac.in/grand-finale-of-global-cyber-security-hackathon-2025"
       },
       {
         "title": "Founder Fellow, C3iHub",

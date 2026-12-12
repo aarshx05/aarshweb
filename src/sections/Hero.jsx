@@ -2,6 +2,7 @@ import { Fragment } from 'react'
 import Mobius from '../components/Mobius'
 import { ArrowDown, ArrowUpRight } from '../components/Icons'
 import { findSocial } from '../lib/sections'
+import { useEgg } from '../hooks/useAccentEgg'
 
 /** "curious by default." → ["curious by", "default"] — the final stop is drawn separately. */
 function titleLines(tagline) {
@@ -15,6 +16,7 @@ export default function Hero({ data, contact, profile }) {
   const lines = titleLines(data.tagline || 'curious by default.')
   const email = findSocial(contact, /email/i)?.handle
   const badges = data.cardBadges || []
+  const egg = useEgg()
 
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
@@ -74,7 +76,7 @@ export default function Hero({ data, contact, profile }) {
         <div className="wrap">
           <ul className="hero-now">
             {badges.map((b) => (
-              <li key={b.title} className="card" data-egg={b.tag ? 'accent' : undefined}>
+              <li key={b.title} className="card" data-egg={egg(b.title)}>
                 <span className="mono hero-now-k">
                   <i className="dot-c" style={{ background: b.dot }} aria-hidden="true" />
                   {b.tag ? 'Now' : 'Also'}

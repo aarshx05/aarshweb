@@ -3,8 +3,10 @@ import Dots from '../components/Dots'
 import { ArrowUpRight } from '../components/Icons'
 import { findSocial } from '../lib/sections'
 import { quickFacts } from '../lib/profile'
+import { useEgg } from '../hooks/useAccentEgg'
 
 export default function Contact({ data, profile }) {
+  const egg = useEgg()
   const email = findSocial(data, /email/i)
   const others = (data?.socials || []).filter((s) => s !== email)
   // Role, availability, location, education: what a recruiter checks first.
@@ -29,7 +31,7 @@ export default function Contact({ data, profile }) {
           <p className="mono contact-k">{profile.openTo.active ? 'Hiring? The Short Version' : 'The Short Version'}</p>
           <dl className={`hire-facts${facts.length % 3 ? ' is-2' : ''}`}>
             {facts.map(([k, v]) => (
-              <div key={k} data-egg={k === 'Now' ? 'accent' : undefined}>
+              <div key={k} data-egg={egg(v)}>
                 <dt className="mono">{k}</dt>
                 <dd>{v}</dd>
               </div>

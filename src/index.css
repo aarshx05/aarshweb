@@ -55,21 +55,9 @@
   --shadow: 0 18px 50px -18px rgba(0, 0, 0, 0.7);
 }
 
-/* Easter egg: click the current employer anywhere on the page and the accent
-   becomes its colour (hooks/useAccentEgg.js). Harness blue is #00ade4; the ink
-   and block shades are darkened or lightened until text on them clears 4.5:1. */
-:root[data-accent='harness'] {
-  --accent: #00ade4;
-  --accent-ink: #077399;
-  --accent-rgb: 0, 173, 228;
-  --acc-bg: #08789f;
-  --acc-ink: #f2fbff;
-}
-:root[data-accent='harness'][data-theme='dark'] {
-  --accent-ink: #3cc0ee;
-  --acc-bg: #0a6f93;
-}
-[data-egg='accent'] {
+/* Easter egg: click a company anywhere on the page and the accent becomes its
+   colour. hooks/useAccentEgg.js writes the palette; this is only the cursor. */
+[data-egg] {
   cursor: pointer;
 }
 

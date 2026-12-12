@@ -139,7 +139,7 @@
       "id": "harness",
       "logoPlate": false,
       "url": "https://www.harness.io/",
-      "accent": "harness"
+      "accent": "#00ade4"
     },
     {
       "company": "Vaatun",
@@ -157,7 +157,8 @@
       "highlight": true,
       "id": "vaatun",
       "logoPlate": false,
-      "url": "https://www.vaatun.com/"
+      "url": "https://www.vaatun.com/",
+      "accent": "#8b5cf6"
     },
     {
       "company": "Microsoft",
@@ -175,7 +176,8 @@
       "highlight": true,
       "id": "microsoft",
       "logoPlate": false,
-      "url": "https://www.microsoft.com/"
+      "url": "https://www.microsoft.com/",
+      "accent": "#ffb900"
     },
     {
       "company": "we45",
@@ -193,7 +195,8 @@
       "highlight": false,
       "id": "we45",
       "logoPlate": true,
-      "url": "https://www.we45.com/"
+      "url": "https://www.we45.com/",
+      "accent": "#ff7e31"
     },
     {
       "company": "Okynus Tech",
@@ -211,7 +214,8 @@
       ],
       "highlight": false,
       "id": "okynus",
-      "logoPlate": false
+      "logoPlate": false,
+      "accent": "#ff6464"
     },
     {
       "company": "SecureDApp",
@@ -228,7 +232,8 @@
       "highlight": false,
       "id": "securedapp",
       "logoPlate": true,
-      "url": "https://securedapp.io/"
+      "url": "https://securedapp.io/",
+      "accent": "#12d576"
     },
     {
       "company": "Login2Xplore",
@@ -245,7 +250,8 @@
       "highlight": false,
       "id": "login2xplore",
       "logoPlate": true,
-      "url": "https://login2explore.com/"
+      "url": "https://login2explore.com/",
+      "accent": "#0572d8"
     },
     {
       "company": "CM Office Gujarat",
@@ -262,7 +268,8 @@
       ],
       "highlight": false,
       "id": "cmoffice",
-      "logoPlate": true
+      "logoPlate": true,
+      "accent": "#ff9935"
     },
     {
       "company": "Florida International University",
@@ -281,7 +288,8 @@
       "highlight": false,
       "id": "fiu",
       "logoPlate": false,
-      "url": "https://www.fiu.edu/"
+      "url": "https://www.fiu.edu/",
+      "accent": "#b6862c"
     },
     {
       "company": "Stealth Startup (Acquired)",
@@ -314,7 +322,8 @@
       ],
       "highlight": false,
       "id": "gdsc",
-      "logoPlate": true
+      "logoPlate": true,
+      "accent": "#ea4335"
     }
   ],
   "projects": [

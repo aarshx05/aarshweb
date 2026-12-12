@@ -1,15 +1,28 @@
+import { Fragment } from 'react'
 import Section from '../components/Section'
 import Dots from '../components/Dots'
 import { safeInline } from '../lib/sections'
+import { useEgg } from '../hooks/useAccentEgg'
 
-export default function About({ data, heroImage, name, current }) {
+export default function About({ data, heroImage, name }) {
   const image = data.image || heroImage
-  // The current employer's name in the bio is one of the easter egg's triggers (hooks/useAccentEgg).
-  const bold = current ? `<strong>${safeInline(current)}</strong>` : ''
-  const bioHtml = (p) => {
-    const html = safeInline(p)
-    return bold ? html.split(bold).join(bold.replace('<strong>', '<strong data-egg="accent">')) : html
-  }
+  const egg = useEgg()
+  // Company names set in bold in the bio are triggers for the easter egg (hooks/useAccentEgg).
+  const bioHtml = (p) =>
+    egg.companies.reduce((html, c) => {
+      const bold = `<strong>${safeInline(c.company)}</strong>`
+      return html.split(bold).join(bold.replace('<strong>', `<strong data-egg="${c.id}">`))
+    }, safeInline(p))
+  // "Vaatun · Microsoft · we45": each company in a dotted list is its own trigger.
+  const eggList = (text) =>
+    String(text)
+      .split(' · ')
+      .map((part, i) => (
+        <Fragment key={i}>
+          {i > 0 && ' · '}
+          <span data-egg={egg(part)}>{part}</span>
+        </Fragment>
+      ))
   return (
     <Section id="about" meta="Security · AI · Founder">
       <h2 className="display reveal">
@@ -41,10 +54,10 @@ export default function About({ data, heroImage, name, current }) {
               // A trailing "· CGPA …" is kept, but as a quiet footnote rather than part of the headline fact.
               const m = String(h.value).match(/^(.*?)\s*·\s*(CGPA.*)$/i)
               return (
-                <div key={h.label} className="card reveal" data-egg={/current/i.test(h.label) ? 'accent' : undefined}>
+                <div key={h.label} className="card reveal">
                   <dt className="mono">{h.label}</dt>
                   <dd>
-                    {m ? m[1] : h.value}
+                    {eggList(m ? m[1] : h.value)}
                     {m && <span className="fact-note mono">{m[2]}</span>}
                   </dd>
                 </div>

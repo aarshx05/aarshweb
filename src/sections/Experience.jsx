@@ -3,6 +3,7 @@ import Section from '../components/Section'
 import Dots from '../components/Dots'
 import LogoMark from '../components/LogoMark'
 import { isCurrent, parseDescription } from '../lib/content'
+import { isHex } from '../lib/accent'
 
 /**
  * Master–detail: the company list stays put while the right-hand panel swaps.
@@ -20,6 +21,8 @@ export default function Experience({ data }) {
   if (!rows.length) return null
 
   const panels = rows.map((r) => parseDescription(r.description))
+  // Easter egg (hooks/useAccentEgg): a role with an accent colour recolours the site when clicked.
+  const egg = (r) => (r.id && isHex(r.accent) ? r.id : undefined)
 
   const onKeyDown = (e) => {
     const keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }
@@ -52,7 +55,7 @@ export default function Experience({ data }) {
               aria-controls={`xp-panel-${i}`}
               tabIndex={i === active ? 0 : -1}
               className={`xp-tab${i === active ? ' is-active' : ''}`}
-              data-egg={isCurrent(r.period) ? 'accent' : undefined}
+              data-egg={egg(r)}
               onClick={() => setActive(i)}
             >
               <LogoMark src={r.image} srcLight={r.imageLight} plate={r.logoPlate} letter={r.icon} name={r.company} />
@@ -81,11 +84,11 @@ export default function Experience({ data }) {
                   {job.period}
                   {isCurrent(job.period) && <em className="tag-now">Now</em>}
                 </p>
-                <h3 className="xp-role" data-egg={isCurrent(job.period) ? 'accent' : undefined}>
+                <h3 className="xp-role" data-egg={egg(job)}>
                   {job.role}
                 </h3>
                 <p className="xp-at">
-                  <span data-egg={isCurrent(job.period) ? 'accent' : undefined}>@ {job.company}</span>
+                  <span data-egg={egg(job)}>@ {job.company}</span>
                 </p>
 
                 {intro && <p className="xp-intro">{intro}</p>}

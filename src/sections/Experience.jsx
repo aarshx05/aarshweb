@@ -52,6 +52,7 @@ export default function Experience({ data }) {
               aria-controls={`xp-panel-${i}`}
               tabIndex={i === active ? 0 : -1}
               className={`xp-tab${i === active ? ' is-active' : ''}`}
+              data-egg={isCurrent(r.period) ? 'accent' : undefined}
               onClick={() => setActive(i)}
             >
               <LogoMark src={r.image} srcLight={r.imageLight} plate={r.logoPlate} letter={r.icon} name={r.company} />
@@ -80,8 +81,12 @@ export default function Experience({ data }) {
                   {job.period}
                   {isCurrent(job.period) && <em className="tag-now">Now</em>}
                 </p>
-                <h3 className="xp-role">{job.role}</h3>
-                <p className="xp-at">@ {job.company}</p>
+                <h3 className="xp-role" data-egg={isCurrent(job.period) ? 'accent' : undefined}>
+                  {job.role}
+                </h3>
+                <p className="xp-at">
+                  <span data-egg={isCurrent(job.period) ? 'accent' : undefined}>@ {job.company}</span>
+                </p>
 
                 {intro && <p className="xp-intro">{intro}</p>}
 

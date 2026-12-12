@@ -5,7 +5,7 @@ export default function Marquee({ items = [] }) {
   const run = (hidden) => (
     <ul className="marquee-run" aria-hidden={hidden || undefined}>
       {items.map((it, i) => (
-        <li key={`${it.type}-${i}`}>
+        <li key={`${it.type}-${i}`} data-egg={/^now$/i.test(it.type) ? 'accent' : undefined}>
           <b>{it.type}</b>
           <span>{it.text}</span>
         </li>

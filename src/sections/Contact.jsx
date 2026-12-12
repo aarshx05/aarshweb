@@ -29,7 +29,7 @@ export default function Contact({ data, profile }) {
           <p className="mono contact-k">{profile.openTo.active ? 'Hiring? The Short Version' : 'The Short Version'}</p>
           <dl className={`hire-facts${facts.length % 3 ? ' is-2' : ''}`}>
             {facts.map(([k, v]) => (
-              <div key={k}>
+              <div key={k} data-egg={k === 'Now' ? 'accent' : undefined}>
                 <dt className="mono">{k}</dt>
                 <dd>{v}</dd>
               </div>

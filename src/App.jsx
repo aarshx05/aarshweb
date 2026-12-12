@@ -18,8 +18,10 @@ import { useReveal } from './hooks/useReveal'
 import { useTheme } from './hooks/useTheme'
 import { useActiveSection } from './hooks/useActiveSection'
 import { useDocumentMeta } from './hooks/useDocumentMeta'
+import { useAccentEgg } from './hooks/useAccentEgg'
 import { SECTIONS, findSocial } from './lib/sections'
 import { buildProfile } from './lib/profile'
+import { isCurrent } from './lib/content'
 
 const SECTION_IDS = SECTIONS.map((s) => s.id)
 
@@ -37,6 +39,9 @@ export default function App() {
   }, [content])
 
   useDocumentMeta(profile)
+  // The role held now, as content.json has it (the egg's colour name and the company to mark up).
+  const now = content?.experience?.find((e) => isCurrent(e.period))
+  useAccentEgg(now?.accent)
   useReveal(ready)
   const activeId = useActiveSection(SECTION_IDS, ready)
 
@@ -71,7 +76,7 @@ export default function App() {
       <main id="main">
         <Hero data={hero} contact={contact} profile={profile} />
         <Marquee items={content.ticker} />
-        <About data={about} heroImage={hero.image} name={hero.name} />
+        <About data={about} heroImage={hero.image} name={hero.name} current={now?.company} />
         <Experience data={content.experience} />
         <Projects data={content.projects} />
         <Disclosures data={content.disclosures} />

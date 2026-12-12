@@ -173,7 +173,7 @@ export default function Mobius({ className = '' }) {
     })
     themeObserver.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ['data-theme'],
+      attributeFilter: ['data-theme', 'data-accent'],
     })
 
     window.addEventListener('pointermove', onMove, { passive: true })

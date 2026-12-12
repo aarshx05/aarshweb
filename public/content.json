@@ -101,7 +101,7 @@
     "bio": [
       "I work where AI meets real attack surface: finding how intelligent systems fail, and building what keeps them safe.",
       "Today that’s at <strong>Harness</strong>. Before it came <strong>Vaatun</strong>, <strong>Microsoft</strong> and <strong>we45</strong>, and <strong>Okynus Tech</strong>, a security company I founded out of IIT Kanpur’s C3iHub and took to a <strong>~$500K valuation</strong>.",
-      "Outside the day job I hunt bug bounties and report vulnerabilities in open source software, with <strong>9 published security advisories and 1 CVE</strong> so far. I also compete in CTFs and olympiads."
+      "Outside the day job I hunt bug bounties and report vulnerabilities in open source software, with <strong>9 published security advisories and 1 CVE</strong> so far. I also compete in CTFs and olympiads, and I’m a <strong>gold medalist</strong> at the NSUCrypto International Olympiad in Cryptography."
     ],
     "interests": "A bit of everything: the outdoors, games, and picking up whatever new skill catches my attention.",
     "highlights": [
@@ -138,7 +138,8 @@
       "highlight": true,
       "id": "harness",
       "logoPlate": false,
-      "url": "https://www.harness.io/"
+      "url": "https://www.harness.io/",
+      "accent": "harness"
     },
     {
       "company": "Vaatun",

@@ -74,7 +74,7 @@ export default function Hero({ data, contact, profile }) {
         <div className="wrap">
           <ul className="hero-now">
             {badges.map((b) => (
-              <li key={b.title} className="card">
+              <li key={b.title} className="card" data-egg={b.tag ? 'accent' : undefined}>
                 <span className="mono hero-now-k">
                   <i className="dot-c" style={{ background: b.dot }} aria-hidden="true" />
                   {b.tag ? 'Now' : 'Also'}

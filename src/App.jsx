@@ -84,7 +84,7 @@ export default function App() {
         <Contact data={contact} profile={profile} />
       </main>
 
-      <Footer content={content} profile={profile} />
+      <Footer content={content} />
       <Dock activeId={activeId} theme={theme} onToggleTheme={toggle} />
     </ContentProvider>
   )

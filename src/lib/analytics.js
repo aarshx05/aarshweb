@@ -48,12 +48,6 @@ export function analyticsIds(content = {}) {
   return { ga: GA_ID.test(ga) ? ga : '', clarity: CLARITY_ID.test(clarity) ? clarity : '' }
 }
 
-/** Names of the trackers in use, for the footer's disclosure line. */
-export function analyticsNames(content) {
-  const { ga, clarity } = analyticsIds(content)
-  return [ga && 'Google Analytics', clarity && 'Microsoft Clarity'].filter(Boolean)
-}
-
 /** The inline script for <head>, or "" when no tracker is configured. `host` is the only hostname it runs on. */
 export function analyticsSnippet(content, host) {
   const { ga, clarity } = analyticsIds(content)

@@ -1,4 +1,5 @@
 import { ArrowUpRight } from './Icons'
+import { analyticsNames } from '../lib/analytics'
 
 const longDate = (iso) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })
@@ -7,6 +8,7 @@ export default function Footer({ content, profile }) {
   const { hero, contact } = content
   const links = (contact?.socials || []).filter((s) => s.href && !s.href.startsWith('mailto:'))
   const tagline = (hero?.tagline || 'curious by default.').replace(/\.$/, '')
+  const trackers = analyticsNames(content)
 
   return (
     <footer className="footer">
@@ -20,6 +22,7 @@ export default function Footer({ content, profile }) {
               Updated <time dateTime={profile.updated}>{longDate(profile.updated)}</time>
             </>
           )}
+          {trackers.length > 0 && <> Visits are measured with {trackers.join(' and ')}, except in Europe.</>}
         </p>
         <ul className="footer-links">
           {links.slice(0, 4).map((s) => (

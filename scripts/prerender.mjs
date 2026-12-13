@@ -26,6 +26,7 @@ import {
   openSentence,
   quickFacts,
 } from '../src/lib/profile.js'
+import { analyticsSnippet } from '../src/lib/analytics.js'
 
 const DIST = 'dist'
 const content = JSON.parse(readFileSync(join(DIST, 'content.json'), 'utf8'))
@@ -272,10 +273,15 @@ for (const needle of ['<div id="root"></div>', '<!-- seo:start -->', '<!-- seo:e
 const profile = buildProfile(content, { updated })
 
 // ---- index.html
+// Visitor analytics: nothing is written unless an ID is set in content.json (see src/lib/analytics.js).
+const tracking = analyticsSnippet(content, new URL(SITE).hostname)
 const head = [
   renderHead(profile),
   `<script type="application/ld+json" id="person-jsonld">${safeJson(buildJsonLd(profile))}</script>`,
-].join('\n    ')
+  tracking && `<script id="analytics">${tracking.replace(/</g, '\\u003c')}</script>`,
+]
+  .filter(Boolean)
+  .join('\n    ')
 const index = shell
   .replace(/<!-- seo:start -->[\s\S]*<!-- seo:end -->/, () => head)
   .replace('<html lang="en"', () => `<html lang="en" data-updated="${updated}"`)
@@ -319,4 +325,4 @@ writeFileSync(
 )
 
 if (!existsSync(join(DIST, 'CNAME'))) console.warn('prerender: no dist/CNAME (custom domain) — is public/CNAME missing?')
-console.log(`prerender: index.html, 404.html, llms.txt, llms-full.txt, robots.txt, sitemap.xml — profile last updated ${updated}`)
+console.log(`prerender: index.html, 404.html, llms.txt, llms-full.txt, robots.txt, sitemap.xml — profile last updated ${updated}${tracking ? ' — analytics on' : ''}`)

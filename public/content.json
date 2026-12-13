@@ -10,6 +10,10 @@
       "bing": ""
     }
   },
+  "analytics": {
+    "googleAnalytics": "G-W706HTDT5J",
+    "clarity": ""
+  },
   "profile": {
     "headline": "AI Security Engineer",
     "roles": [

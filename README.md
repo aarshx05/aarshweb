@@ -83,6 +83,7 @@ Edit `public/content.json` and push. The parts that decide how you are found:
 | `profile.openTo` | Off by default. `status: "open"` publishes that you are looking ("Looking for …", plus `types`, `from`, `workModes`, `relocation`) across the page, `llms.txt` and structured data. `""` says nothing about availability. |
 | `profile.education` | Degree, institution, years, grade. |
 | `about.interests` | The one-line "Outside security" note under the bio. |
+| `analytics.googleAnalytics`, `analytics.clarity` | Visitor tracking: a GA4 measurement ID (`G-…`) and a Microsoft Clarity project ID. Empty means no tracking. Neither loads for visitors in Europe (by browser time zone) or with a do-not-track signal, and there is no consent banner; see `src/lib/analytics.js`. |
 | `experience[].accent` | Easter egg. A brand colour as hex (`#8b5cf6`). Clicking that company anywhere on the page swaps the site's accent colour for it; clicking again restores the orange. Readable shades for both themes are derived in `src/lib/accent.js`. Leave it out and that role does nothing. |
 | `disclosures.items[]` | Reported vulnerabilities (advisories, CVEs). Each needs an `id` and a `link` to its public record; entries without a link are not published. |
 | `achievements.achievements[].link` | Optional public record for an award (results page, press release). The card becomes a link. |

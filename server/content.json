@@ -22,7 +22,7 @@
       "Application Security Engineer",
       "Security Researcher"
     ],
-    "summary": "Aarsh Chaurasia is an AI security engineer and researcher working on agentic AI security, MCP security and AI red teaming, with a foundation in product security, application security and DevSecOps. He is a Security Research Intern at Harness. Previously he was a Founding Security Engineer Intern at Vaatun, built an AI-driven security testing platform for internal MCP servers at Microsoft (Azure DevSec), worked on product security at we45, and founded Okynus Tech, a security company incubated at C3iHub, IIT Kanpur. He has 9 published security advisories and 1 CVE for vulnerabilities he reported in open source software, and won a gold medal and a team silver medal at the NSUCrypto International Olympiad in Cryptography 2026. He is completing an integrated B.Tech–M.Tech in Computer Science (Cyber Security) at National Forensic Sciences University (2022–2027, CGPA 9.30/10).",
+    "summary": "Aarsh Chaurasia is an AI security engineer and researcher working on agentic AI security, MCP security and AI red teaming, with a foundation in product security, application security and DevSecOps. He is a Security Research Intern at Harness. Previously he was a Founding Security Engineer Intern at Vaatun, built an AI-driven security testing platform for internal MCP servers at Microsoft (Azure DevSec), worked on product security at we45, and founded Okynus Tech, a security company incubated at C3iHub, IIT Kanpur. He has 9 published security advisories and 3 CVEs for vulnerabilities he reported in open source software, and won a gold medal and a team silver medal at the NSUCrypto International Olympiad in Cryptography 2026. He is completing an integrated B.Tech–M.Tech in Computer Science (Cyber Security) at National Forensic Sciences University (2022–2027, CGPA 9.30/10).",
     "location": {
       "city": "",
       "region": "",
@@ -105,7 +105,7 @@
     "bio": [
       "I work where AI meets real attack surface: finding how intelligent systems fail, and building what keeps them safe.",
       "Today that’s at <strong>Harness</strong>. Before it came <strong>Vaatun</strong>, <strong>Microsoft</strong> and <strong>we45</strong>, and <strong>Okynus Tech</strong>, a security company I founded out of IIT Kanpur’s C3iHub and took to a <strong>~$500K valuation</strong>.",
-      "Outside the day job I hunt bug bounties and report vulnerabilities in open source software, with <strong>9 published security advisories and 1 CVE</strong> so far. I also compete in CTFs and olympiads, and I’m a <strong>gold medalist</strong> at the NSUCrypto International Olympiad in Cryptography."
+      "Outside the day job I hunt bug bounties and report vulnerabilities in open source software, with <strong>9 published security advisories and 3 CVEs</strong> so far. I also compete in CTFs and olympiads, and I’m a <strong>gold medalist</strong> at the NSUCrypto International Olympiad in Cryptography."
     ],
     "interests": "A bit of everything: the outdoors, games, and picking up whatever new skill catches my attention.",
     "highlights": [
@@ -429,9 +429,29 @@
     }
   ],
   "disclosures": {
-    "summary": "9 published security advisories and 1 CVE",
+    "summary": "9 published security advisories and 3 CVEs",
     "intro": "Vulnerabilities I found and reported in open source software. Each one links to its public record, where I am credited.",
     "items": [
+      {
+        "id": "CVE-2026-157919",
+        "type": "CVE",
+        "target": "Tencent/libpag",
+        "severity": "Medium",
+        "cvss": "6.8",
+        "date": "Dec 22, 2026",
+        "title": "Excessive memory allocation via the EditableIndices tag",
+        "link": "https://www.cve.org/CVERecord?id=CVE-2026-157919"
+      },
+      {
+        "id": "CVE-2026-157920",
+        "type": "CVE",
+        "target": "Tencent/libpag",
+        "severity": "Medium",
+        "cvss": "6.8",
+        "date": "Dec 22, 2026",
+        "title": "Excessive memory allocation via the ImageScaleModes tag",
+        "link": "https://www.cve.org/CVERecord?id=CVE-2026-157920"
+      },
       {
         "id": "CVE-2026-142781",
         "type": "CVE",
@@ -710,7 +730,7 @@
     },
     {
       "type": "Disclosures",
-      "text": "9 published security advisories · 1 CVE",
+      "text": "9 published security advisories · 3 CVEs",
       "color": "accent"
     },
     {
